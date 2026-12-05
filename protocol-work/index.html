@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selected Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet gallery — the work speaks, no copy
+   IDEA: a specimen folder laid open, one chapter per piece
+   PICTURE: the designs themselves, large
+   COLOUR and TYPE: forest green cover, warm paper, ink; Inter Tight light
+   LAYOUT: cover band, sticky index, chapters of image grids, lightbox */
+:root{color-scheme:light dark;--bg:light-dark(#f3f0ea,#141614);--ink:light-dark(#151715,#ecebe6);--mut:light-dark(#5f645f,#9ea39d);--line:light-dark(#d9d4ca,#2b2f2b);--card:light-dark(#e8e3d9,#1d201d);--green:#2c5a43;--paper:#f3f0ea}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2{font-weight:300;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+
+<style>
+.idx{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.idx .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+.idx a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:16px 14px;min-height:44px;border-bottom:2px solid transparent}
+.idx a:hover,.idx a.on{border-color:var(--green)}
+.idx a:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+</style>
+<nav class="idx" aria-label="Sections">
+  <div class="wrap">
+    <a href="#ebook">The PROTOCOL Guide</a>
+    <a href="#core-health-test">Core Health Test</a>
+    <a href="#inbody">InBody posters</a>
+    <a href="#business-cards">Business cards</a>
+  </div>
+</nav>
+
+<style>
+.sec{border-bottom:1px solid var(--line)}
+.sec h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:clamp(24px,3vw,40px)}
+.grid{display:grid;gap:clamp(12px,1.6vw,20px);align-items:start}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{all:unset;display:block;cursor:zoom-in;background:var(--card);border-radius:3px;overflow:hidden;box-shadow:0 1px 0 var(--line);transition:transform .25s ease,box-shadow .25s ease}
+.tile:hover{transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(0,0,0,.35)}
+.tile:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+@media(max-width:900px){.g4{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.g4,.g2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.g2{grid-template-columns:1fr}}
+</style>
+<main>
+  <section class="sec band" id="ebook"><div class="wrap"><h2>The PROTOCOL Guide</h2><div class="grid g4" data-list="ebook"></div></div></section>
+  <section class="sec band" id="core-health-test"><div class="wrap"><h2>Core Health Test</h2><div class="grid g2" data-list="core"></div></div></section>
+  <section class="sec band" id="inbody"><div class="wrap"><h2>InBody posters</h2><div class="grid g2" data-list="inbody"></div></div></section>
+  <section class="sec band" id="business-cards"><div class="wrap"><h2>Business cards</h2><div class="grid g2" data-list="cards"></div></div></section>
+</main>
+
+<style>
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut)}
+.foot a{color:var(--ink)}
+</style>
+<footer class="band"><div class="wrap foot">
+  <span>Moew Studio</span>
+  <a href="https://moewstudio.com/works">moewstudio.com/works</a>
+</div></footer>
+
+<style>
+.lb{position:fixed;inset:0;z-index:20;background:rgba(10,12,10,.94);display:none;grid-template-rows:auto minmax(0,1fr) auto;color:#ecebe6}
+.lb.open{display:grid}
+.lb .bar{display:flex;justify-content:flex-end;padding:8px 12px}
+.lb .stage{display:flex;align-items:center;justify-content:center;padding:0 64px;min-height:0}
+.lb img{max-height:100%;max-width:100%;width:auto;object-fit:contain;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.lb button{font:inherit;color:inherit;background:rgba(255,255,255,.08);border:0;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:20px;line-height:1}
+.lb button:hover{background:rgba(255,255,255,.18)}
+.lb button:focus-visible{outline:2px solid #fff}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%)}
+.lb .prev{left:12px}.lb .next{right:12px}
+.lb .cap{padding:10px 20px 16px;text-align:center;font-size:14px;color:#b9bcb6}
+@media(max-width:600px){.lb .stage{padding:0 8px}.lb .nav{top:auto;bottom:10px;transform:none}}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="bar"><button id="lbX" aria-label="Close">×</button></div>
+  <div class="stage"><img id="lbI" alt=""></div>
+  <div class="cap" id="lbC"></div>
+  <button class="nav prev" id="lbP" aria-label="Previous">‹</button>
+  <button class="nav next" id="lbN" aria-label="Next">›</button>
+</div>
+
+<script>
+{
+const seq=(p,a,b,w,h)=>Array.from({length:b-a+1},(_,i)=>[p+String(a+i).padStart(2,'0'),w,h]);
+const G={
+  ebook:seq('e',1,12,1003,1424),
+  core:seq('c',1,2,1600,2264),
+  inbody:[['a-1',1500,2123],['a-2',1500,2123]],
+  cards:[['b01',1050,600],['b02',1050,600],['b03',1004,650],['b04',1004,600]]
+};
+for(const k in G){
+  document.querySelector(`[data-list="${k}"]`).innerHTML=G[k].map(([f,w,h],i)=>`<button class="tile" data-g="${k}" data-i="${i}" aria-label="Open image ${i+1}"><img src="img/${f}.jpg" width="${w}" height="${h}" loading="lazy" alt=""></button>`).join('');
+}
+const lb=document.getElementById('lb'),I=document.getElementById('lbI'),C=document.getElementById('lbC');
+let cur=null,idx=0,last=null;
+const show=()=>{const g=G[cur];I.src=`img/${g[idx][0]}.jpg`;C.textContent=`${idx+1} / ${g.length}`};
+const open=(k,i,src)=>{cur=k;idx=i;last=src;show();lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lbX').focus()};
+const close=()=>{lb.classList.remove('open');document.body.style.overflow='';last&&last.focus()};
+const step=d=>{const n=G[cur].length;idx=(idx+d+n)%n;show()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b&&!lb.contains(b))open(b.dataset.g,+b.dataset.i,b)});
+document.getElementById('lbX').onclick=close;
+document.getElementById('lbP').onclick=()=>step(-1);
+document.getElementById('lbN').onclick=()=>step(1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('stage'))close()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+let sx=0;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)step(dx<0?1:-1)});
+const links=[...document.querySelectorAll('.idx a')];
+const io=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>

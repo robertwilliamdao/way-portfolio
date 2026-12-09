@@ -38,6 +38,8 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <nav class="idx" aria-label="Sections">
   <div class="wrap">
     <a href="#ebook">The PROTOCOL Guide</a>
+    <a href="#cryo-presentation">CRYO Science presentation</a>
+    <a href="#cryo-brochure">CRYO Science brochure</a>
     <a href="#core-health-test">Core Health Test</a>
     <a href="#inbody">InBody posters</a>
     <a href="#business-cards">Business cards</a>
@@ -50,6 +52,9 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .grid{display:grid;gap:clamp(12px,1.6vw,20px);align-items:start}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.g3{grid-template-columns:1fr}}
 .tile{all:unset;display:block;cursor:zoom-in;background:var(--card);border-radius:3px;overflow:hidden;box-shadow:0 1px 0 var(--line);transition:transform .25s ease,box-shadow .25s ease}
 .tile:hover{transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(0,0,0,.35)}
 .tile:focus-visible{outline:2px solid var(--green);outline-offset:3px}
@@ -59,6 +64,8 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 </style>
 <main>
   <section class="sec band" id="ebook"><div class="wrap"><h2>The PROTOCOL Guide</h2><div class="grid g4" data-list="ebook"></div></div></section>
+  <section class="sec band" id="cryo-presentation"><div class="wrap"><h2>CRYO Science presentation</h2><div class="grid g3" data-list="cryoDeck"></div></div></section>
+  <section class="sec band" id="cryo-brochure"><div class="wrap"><h2>CRYO Science brochure</h2><div class="grid g3" data-list="cryoBrochure"></div></div></section>
   <section class="sec band" id="core-health-test"><div class="wrap"><h2>Core Health Test</h2><div class="grid g2" data-list="core"></div></div></section>
   <section class="sec band" id="inbody"><div class="wrap"><h2>InBody posters</h2><div class="grid g2" data-list="inbody"></div></div></section>
   <section class="sec band" id="business-cards"><div class="wrap"><h2>Business cards</h2><div class="grid g2" data-list="cards"></div></div></section>
@@ -100,6 +107,8 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 const seq=(p,a,b,w,h)=>Array.from({length:b-a+1},(_,i)=>[p+String(a+i).padStart(2,'0'),w,h]);
 const G={
   ebook:seq('e',1,12,1003,1424),
+  cryoDeck:seq('p',1,25,1600,900),
+  cryoBrochure:seq('r',1,17,1156,650),
   core:seq('c',1,2,1600,2264),
   inbody:[['a-1',1500,2123],['a-2',1500,2123]],
   cards:[['b01',1050,600],['b02',1050,600],['b03',1004,650],['b04',1004,600]]

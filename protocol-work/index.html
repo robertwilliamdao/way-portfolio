@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Selected Work</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 h1,h2{font-weight:300;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-.wrap{max-width:1240px;margin:0 auto}
+.wrap{max-width:1600px;margin:0 auto}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -38,8 +38,11 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <nav class="idx" aria-label="Sections">
   <div class="wrap">
     <a href="#ebook">The PROTOCOL Guide</a>
+    <a href="#kinala">Kinala Health pitch deck</a>
+    <a href="#kelva">KELVA brochure</a>
     <a href="#core-health-test">Core Health Test</a>
     <a href="#inbody">InBody posters</a>
+    <a href="#nolia">Nolia Health brochure</a>
     <a href="#business-cards">Business cards</a>
   </div>
 </nav>
@@ -50,8 +53,10 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .grid{display:grid;gap:clamp(12px,1.6vw,20px);align-items:start}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.tile{all:unset;display:block;cursor:zoom-in;background:var(--card);border-radius:3px;overflow:hidden;box-shadow:0 1px 0 var(--line);transition:transform .25s ease,box-shadow .25s ease}
-.tile:hover{transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(0,0,0,.35)}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.g3{grid-template-columns:1fr}}
+.tile{all:unset;display:block;cursor:default;background:var(--card);border-radius:3px;overflow:hidden;box-shadow:0 1px 0 var(--line);transition:transform .25s ease,box-shadow .25s ease}
 .tile:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 @media(max-width:900px){.g4{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.g4,.g2{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -59,8 +64,11 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 </style>
 <main>
   <section class="sec band" id="ebook"><div class="wrap"><h2>The PROTOCOL Guide</h2><div class="grid g4" data-list="ebook"></div></div></section>
+  <section class="sec band" id="kinala"><div class="wrap"><h2>Kinala Health pitch deck</h2><div class="grid g3" data-list="kinala"></div></div></section>
+  <section class="sec band" id="kelva"><div class="wrap"><h2>KELVA brochure</h2><div class="grid g3" data-list="kelva"></div></div></section>
   <section class="sec band" id="core-health-test"><div class="wrap"><h2>Core Health Test</h2><div class="grid g2" data-list="core"></div></div></section>
   <section class="sec band" id="inbody"><div class="wrap"><h2>InBody posters</h2><div class="grid g2" data-list="inbody"></div></div></section>
+  <section class="sec band" id="nolia"><div class="wrap"><h2>Nolia Health brochure</h2><div class="grid g2" data-list="nolia"></div></div></section>
   <section class="sec band" id="business-cards"><div class="wrap"><h2>Business cards</h2><div class="grid g2" data-list="cards"></div></div></section>
 </main>
 
@@ -84,6 +92,9 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .lb button:focus-visible{outline:2px solid #fff}
 .lb .nav{position:absolute;top:50%;transform:translateY(-50%)}
 .lb .prev{left:12px}.lb .next{right:12px}
+/* chống lưu ảnh: không chọn, không kéo, không giữ-để-lưu trên điện thoại (ảnh ≤1600px, zoom bị chặn bằng JS) */
+img{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+html,.lb{touch-action:pan-x pan-y}
 .lb .cap{padding:10px 20px 16px;text-align:center;font-size:14px;color:#b9bcb6}
 @media(max-width:600px){.lb .stage{padding:0 8px}.lb .nav{top:auto;bottom:10px;transform:none}}
 </style>
@@ -100,12 +111,15 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 const seq=(p,a,b,w,h)=>Array.from({length:b-a+1},(_,i)=>[p+String(a+i).padStart(2,'0'),w,h]);
 const G={
   ebook:seq('e',1,12,1003,1424),
-  core:seq('c',1,2,1600,2264),
-  inbody:[['a-1',1500,2123],['a-2',1500,2123]],
+  kinala:seq('k',1,8,1600,900),
+  kelva:seq('v',1,6,1600,900),
+  core:seq('c',1,2,1131,1600),
+  inbody:[['a-1',1130,1600],['a-2',1130,1600]],
+  nolia:seq('n',1,2,1600,1237),
   cards:[['b01',1050,600],['b02',1050,600],['b03',1004,650],['b04',1004,600]]
 };
 for(const k in G){
-  document.querySelector(`[data-list="${k}"]`).innerHTML=G[k].map(([f,w,h],i)=>`<button class="tile" data-g="${k}" data-i="${i}" aria-label="Open image ${i+1}"><img src="img/${f}.jpg" width="${w}" height="${h}" loading="lazy" alt=""></button>`).join('');
+  document.querySelector(`[data-list="${k}"]`).innerHTML=G[k].map(([f,w,h],i)=>`<div class="tile"><img src="img/${f}.jpg" width="${w}" height="${h}" loading="lazy" alt=""></div>`).join('');
 }
 const lb=document.getElementById('lb'),I=document.getElementById('lbI'),C=document.getElementById('lbC');
 let cur=null,idx=0,last=null;
@@ -113,7 +127,14 @@ const show=()=>{const g=G[cur];I.src=`img/${g[idx][0]}.jpg`;C.textContent=`${idx
 const open=(k,i,src)=>{cur=k;idx=i;last=src;show();lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lbX').focus()};
 const close=()=>{lb.classList.remove('open');document.body.style.overflow='';last&&last.focus()};
 const step=d=>{const n=G[cur].length;idx=(idx+d+n)%n;show()};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b&&!lb.contains(b))open(b.dataset.g,+b.dataset.i,b)});
+// không cho bấm mở ảnh to (lightbox tắt theo yêu cầu)
+document.addEventListener('contextmenu',e=>{if(e.target.closest('img,.tile,.lb'))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(e.target.closest('img'))e.preventDefault()});
+// chặn zoom: Ctrl/⌘ + phím +/−/0, Ctrl + cuộn chuột / pinch trackpad, pinch trên điện thoại
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','=','-','_','0'].includes(e.key))e.preventDefault()});
+addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 document.getElementById('lbX').onclick=close;
 document.getElementById('lbP').onclick=()=>step(-1);
 document.getElementById('lbN').onclick=()=>step(1);

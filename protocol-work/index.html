@@ -39,6 +39,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
   <div class="wrap">
     <a href="#ebook">The PROTOCOL Guide</a>
     <a href="#kinala">Kinala Health pitch deck</a>
+    <a href="#kelva">KELVA brochure</a>
     <a href="#core-health-test">Core Health Test</a>
     <a href="#inbody">InBody posters</a>
     <a href="#nolia">Nolia Health brochure</a>
@@ -65,6 +66,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <main>
   <section class="sec band" id="ebook"><div class="wrap"><h2>The PROTOCOL Guide</h2><div class="grid g4" data-list="ebook"></div></div></section>
   <section class="sec band" id="kinala"><div class="wrap"><h2>Kinala Health pitch deck</h2><div class="grid g3" data-list="kinala"></div></div></section>
+  <section class="sec band" id="kelva"><div class="wrap"><h2>KELVA brochure</h2><div class="grid g3" data-list="kelva"></div></div></section>
   <section class="sec band" id="core-health-test"><div class="wrap"><h2>Core Health Test</h2><div class="grid g2" data-list="core"></div></div></section>
   <section class="sec band" id="inbody"><div class="wrap"><h2>InBody posters</h2><div class="grid g2" data-list="inbody"></div></div></section>
   <section class="sec band" id="nolia"><div class="wrap"><h2>Nolia Health brochure</h2><div class="grid g2" data-list="nolia"></div></div></section>
@@ -111,6 +113,7 @@ const seq=(p,a,b,w,h)=>Array.from({length:b-a+1},(_,i)=>[p+String(a+i).padStart(
 const G={
   ebook:seq('e',1,12,1003,1424),
   kinala:seq('k',1,8,1600,900),
+  kelva:seq('v',1,6,1600,900),
   core:seq('c',1,2,1131,1600),
   inbody:[['a-1',1130,1600],['a-2',1130,1600]],
   nolia:seq('n',1,2,1600,1237),
